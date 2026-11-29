@@ -100,7 +100,7 @@ function shortcuts(shortcut, shortcut_name, shortcut_modifier)
   reaper.MB(shortcut, shortcut_name.." "..shortcut_modifier, 0)
 end
 
-reagirl={}
+reagirl={} 
 
 gfx.ext_retina=1
 reagirl.OS=reaper.GetOS():match("OS")
@@ -4432,7 +4432,7 @@ function reagirl.Window_Open(...)
     retval=gfx.init(table.unpack(parms))
     if gfx.ext_retina==2 and reagirl.OS=="Mac" then
     -- Mac OS Hack
-      gfx.init("", parms[2]*gfx.ext_retina, parms[3]*gfx.ext_retina)      
+      gfx.init("", parms[2]*gfx.ext_retina*2, parms[3]*gfx.ext_retina*2)      
     end
     -- set window-state-variable
     reagirl.Window_State=gfx.getchar(65536)
