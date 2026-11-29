@@ -4430,8 +4430,10 @@ function reagirl.Window_Open(...)
     
     -- open window  
     retval=gfx.init(table.unpack(parms))
+    print2(gfx.ext_retina)
     if gfx.ext_retina==2 and reagirl.OS=="Mac" then
     -- Mac OS Hack
+    print2("Geht rein", gfx.ext_retina)
       gfx.init("", parms[2]*gfx.ext_retina*2, parms[3]*gfx.ext_retina*2)      
     end
     -- set window-state-variable
