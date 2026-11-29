@@ -4414,7 +4414,7 @@ function reagirl.Window_Open(...)
       local B=gfx.init(table.unpack(parms)) 
       if gfx.ext_retina==2 and reagirl.OS=="Mac" then
         -- Mac OS Hack to open the correct window-size
-        gfx.init("", parms[2]*gfx.ext_retina, parms[3]*gfx.ext_retina)      
+        gfx.init("", parms[2]/gfx.ext_retina, parms[3]/gfx.ext_retina)      
       end
       return B 
     end
@@ -4430,11 +4430,10 @@ function reagirl.Window_Open(...)
     
     -- open window  
     retval=gfx.init(table.unpack(parms))
-    print2(gfx.ext_retina)
     if gfx.ext_retina==2 and reagirl.OS=="Mac" then
     -- Mac OS Hack
-    print2("Geht rein", gfx.ext_retina)
-      gfx.init("", parms[2]*gfx.ext_retina*2, parms[3]*gfx.ext_retina*2)      
+      -- eventuell nochmal mit höheren Skalierungsstufen checken und schau Dir 4417 nochmal an, da gibts auch nen Retina Check...
+      gfx.init("", parms[2]/gfx.ext_retina, parms[3]/gfx.ext_retina)      
     end
     -- set window-state-variable
     reagirl.Window_State=gfx.getchar(65536)
