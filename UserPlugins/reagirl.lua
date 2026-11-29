@@ -4443,6 +4443,7 @@ function reagirl.Window_Open(...)
     reagirl.GFX_WindowHWND=reaper.JS_Window_Find(parms[1], true)
     
     -- resize window properly on Retina-macs
+    --[[
     if gfx.w>parms[2] or gfx.h>parms[3] then
       parms[1]=""
       local scalex=gfx.w/(parms[2]/reagirl.Window_GetCurrentScale())
@@ -4455,6 +4456,7 @@ function reagirl.Window_Open(...)
       end
       gfx.init(table.unpack(parms))
     end
+    --]]
     
     -- rename it to the original title
     if reagirl.GFX_WindowHWND~=nil then reaper.JS_Window_SetTitle(reagirl.GFX_WindowHWND, temp) end
