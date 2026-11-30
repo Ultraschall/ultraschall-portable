@@ -1,3 +1,346 @@
+v7.86 - November 13 2026
+  + Batch converter: support converting .RPP files when preference enabled to show converted file progress [r=1xqkw3i]
+  + Configuration import/export: show sizes of files
+  + Configuration import/export: allow resizing windows
+  + Default theme: fix color and HiDPI bugs for volume label when infoBlock visible [t=312867]
+  + FX: obey hidden FX folder when generating FX list from script/quick-add menus and FX browser has not been opened
+  + FX browser: don't change folder selection after scanning for new plugins [t=312469]
+  + Linux: add improved lower-resolution icons for desktop integration
+  + New version checking: support resizing window [t=312562]
+  + Packages: support new .ReaperPkg file format, allowing easy install/uninstall of JSFX/Extensions/Scripts/etc: https://www.reaper.fm/sdk/reaper-package-info.txt
+  + Phase aligner: increase maximum allowed adjustment to 500ms
+  + ReaScript: add GetTakeMarkerInfo(), SetTakeMarkerInfo(), with LENGTH support
+  + Render: avoid mid-render reset with some CLAP plug-ins [t=312492]
+  + Render: disable some unnecessary multi-core optimization when rendering a single file at a time [t=312490]
+  + Render: do not delete any files when canceling dry run render [r=B5VE4UfSWV]
+  + Render: fix dithering (7.83 regression) [t=312795]
+  + Save project: report filenames that could not be copied/moved [t=311389]
+  + System: update zlib to 1.3.2
+  + Take markers: add 'Edit take marker' to context menu
+  + Take markers: add item mouse modifier to insert take marker with length via drag
+  + Take markers: support assigning click/doubleclick to set take marker color
+  + Take markers: support autoscroll when editing take marker position/length via drag
+  + Take markers: support mouse modifier mapping click to Edit
+  + Take markers: fix drawing glitches at extreme zoom levels with very long item lengths
+  + Take markers: preserve timing when on MIDI items and project tempo changes
+  + Take markers: when length specified, tint background for duration of marker
+  + VST3: fix for some plugins that load saved I/O configuration incorrectly [t=312500]
+  + VST3: possible fix for crash with some plugins when reconfiguring I/O [p=2974335]
+
+v7.85 - November 5 2026
+  + Crossfade editor: fix text clipping on macOS
+  + Crossfades: fix undo when editing fade curvature and auto-crossfade enabled [t=312272]
+  + Import: do not prompt to import media as beat slices unless the media contains more than one slice [t=311548]
+  + Import: sanity-check embedded slice metadata [t=311548]
+  + Import: support separate preferences for stretch-on-import behavior depending on whether Media Explorer tempo-match is enabled [t=311035]
+  + Import: do not attempt to estimate tempo for files containing no embedded tempo information if the file is less than 2 seconds or more than 16 seconds long
+  + JSFX: fix Super8 quirk when adjusting CC controls via right-click (7.83 regression)
+  + macOS: fix retina drawing glitches of various button overlay indicators [p=2962551]
+  + Media: improve performance when unlooped items are extended past end of media
+  + Media explorer: avoid possible crash on Windows in List view (7.83 regression) [t=312317]
+  + Media explorer: display non-number metadata values for tempo or loudness literally
+  + Media explorer: support deleting existing ACID tempo tag from .wav files by writing blank metadata for BPM field
+  + Media import: do not try to tempo-match media if the item would be less than 1 bar long at the estimated tempo
+  + Media items: fix 'Apply' button when toggling low pass fade [t=312381]
+  + Mute automation: allow preview toggling of mute automation in Read mode [p=2962551]
+  + Opus: update to opus 1.6.1
+  + Preferences: add 'Customization list' tab, support viewing/resetting various customized configuration items/project defaults
+  + ReaScript: fix incorrect string handling in gfx.setcursor()
+  + ReaScript: add 'loopback_size' support to get_config_var_string/set_config_var_string
+  + Render: add actions to enable/disable preferences to write statistics to html file when rendering
+  + Vorbis: update to libogg 1.3.6, libvorbis 1.3.7
+
+v7.84 - October 28 2026
+  + Actions: fix actions to move left/right by grid when snap disabled and cursor is already on a grid division [t=311625]
+  + Envelopes: add preference for envelope point edits to delete other envelope points that are passed through [t=311822]
+  + Envelopes: soft-snap envelope point edits to existing points
+  + FX browser: fix VST folder view of .vst3 directories
+  + JSFX: config-options can support -preserve-all which will not reset any plug-in state on configuration change
+  + JSFX: remove chmaha ports from installer/disk image/etc
+  + JSFX: when instantiating new DPI-aware plug-in UIs, scale by hidpi
+  + Render: fix render time remaining display when 2nd pass render is enabled
+
+v7.83 - October 24 2026
+  + Audio Units: fix incorrect state loading with some plug-ins that require use of kAudioUnitProperty_ClassInfoFromDocument
+  + Automation: override volume/pan/etc temporarily during touch when in read mode
+  + Automation: improve behavior of wet knob touch in read mode
+  + Automation: latch FX delta/bypass toggles as preview when tweaking in read mode
+  + Automation: add preference to allow creating mute envelopes automatically in touch/write modes
+  + Batch converter: optionally show peaks preview while converting, support audio preview after converting
+  + Batch converter: support applying per-file gain adjustment from command line
+  + Batch converter: support normalizing only files that are too quiet from the command line
+  + Big clock: add $diskspace, $diskrectime wildcards [t=299960]
+  + Big clock: fix setting custom text color (7.81 regression)
+  + Color chooser: add option in Preferences > Appearance to use OS-provided color chooser on macOS/Windows
+  + Default theme adjuster: improve support for localized text drawing [t=312052]
+  + Default theme adjuster: fix 'Show raw theme parameters page' not always showing its controller state [t=312109]
+  + Envelope manager: allow adding multiple MIDI learn assignments per parameter/context
+  + Envelope manager: when multiple learns active, show count
+  + Fixed lane comping: improve behavior when default crossfade is very long
+  + FX: always create new FXID for track-default FX [t=312108]
+  + FX: do not reset last-selected FX when dragging closed chain elsewhere [p=2967955]
+  + FX browser: add 'Hidden FX' folder, add FX to this folder to hide from all non-folder views in FX browser
+  + FX browser: do not show empty plug-in defined categories/developers if plug-in is not available/removed
+  + FX browser: improve VST folder view with respect to .vst3 bundles
+  + Grid: fix snap to samplerate-quantized grid in various instances including Quantize Items
+  + Grid: make visible grid snap to samplerate if snap-to-project-samplerate is enabled
+  + Import: list .aac files as supported media in file import dialogs [t=312165]
+  + JSFX: adjust titles of some built-in volume adjustment plug-ins
+  + JSFX: fix spectrum analyzer DC offset readout
+  + JSFX: include chmaha's ports of various open source FX: Dizzy (setBfree whirl), ChronoDupe (Automatic Double Tracking), Lumina Channel Strip (x42/zam/airwindows DSP), JuKnow Chorus (junologue-chorus)
+  + JSFX: include chmaha's ports of various open source virtual instruments: Dr. Nine Drum Synthesizer (9W9), JamSynth (amSynth), Jexed (Dexed), Major General MIDI (EAS), Synthy McSynthface (MDA Piano/ePiano/JX10/DX10), Tolerable Tines (ACE Reasonable Synth), Lord of the Rinks (setBfree Organ)
+  + JSFX: super8 supports new knob mode for adjusting parameters
+  + JSFX: move many legacy JSFX to 'Hidden FX' by default
+  + JSFX: support hiding of cursor (knob mode) via setting mouse_cap 65536 bit in @gfx
+  + JSFX: support setting MIDI note/CC program names via set_midi_note_name()
+  + JSFX: slider_automate() can now accept large powers of two for addressing sliders by index
+  + JSFX: preprocessor now defines jsfx_has_set_midi_note_name, max_sliders
+  + Keyboard mappings: fix various keys incorrectly resetting to their assumed US-keyboard counterparts on reload of mappings (macOS/Linux) [t=298470]
+  + Linux: fix 'Send all keyboard input to plug-in' for JSFX
+  + Linux: improve clipping of child controls to parent windows/scrollbars/etc
+  + Linux: improve IME support for surrounding-text
+  + Linux: support fallback font list for missing glyphs in reaper.ini .swell section (allows more seamless unicode character support)
+  + macOS: fix resize issues in recent macOS versions introduced by the fix in 7.81 [p=2967400]
+  + macOS: improve hit testing for touch screens [t=311883]
+  + macOS: fix macOS finding of loopback devices that were imported from a Windows install [311930]
+  + Media decoding: fix playback issue when seeking past end of file for FLAC/Vorbis/Opus [t=312044]
+  + Media explorer: highlight filename of currently-playing file if not selected
+  + Media explorer: add theme customizable playing-item text color, dark mode unwritten-metadata color
+  + Media explorer: fix toolbar positioning issues on Windows multimonitor HiDPI
+  + MIDI/OSC Learn: add support for send volume/pan/mute learn
+  + MIDI/OSC Learn: add support for track volume/pan/width/mute/solo/record arm/fx bypass
+  + MIDI editor: tweak dark mode color of piano roll keys to be closer to 7.80
+  + MP3 decoder: improve performance when media item extends past end of file
+  + ReaFIR: avoid possible generation of incorrect samples in compressor mode
+  + ReaFIR: correct display of DC offset field
+  + ReaFIR: correct handling of DC offset field in gate/compressor modes
+  + ReaScript: add GetSetProjectInfo() read-only support for ARRANGE_PROJECT_H ARRANGE_PROJECT_PINNED_H ARRANGE_PROJECT_YOFFS
+  + ReaScript: fix backwards compatibility of GetSetMediaItemInfo(D_FADEINDIR, D_FADEOUTDIR) [p=2966874]
+  + ReaScript: fix potential crash when closing multiple ReaScripts from within a ReaScript [t=311817]
+  + ReaScript: support hiding of cursor (knob mode) via setting mouse_cap 65536 bit
+  + ReaScript: support TrackFX_GetNamedConfigParm('GainReduction_dB') for CLAP plugins that support gain reduction metering [t=310301]
+  + Render: add $projectbase wildcard, resolved to project name with any auto-increment suffix removed [t=311955]
+  + Render: add setting to show/hide track meters while rendering, defaults to hide
+  + Render: do not calculate true peak unless displaying it
+  + Render: during postprocessing, report error if temporary files are not written correctly
+  + Render: improve estimated time remaining calculation
+  + Render: improve multi-core utilization somewhat when rendering multiple tracks/items in parallel
+  + Render: progress bar reflects total render time including postprocessing
+  + Render: reduce the number of open file handles when postprocessing
+  + Render: show Region Manager or Region Matrix button conditionally depending on what is being rendered
+  + Render: support changing render stats/charts settings from render settings dialog
+  + Render: support limiting offline render to 2x realtime
+  + Render: support rendering with no loudness calculation at all (faster)
+  + Render: when rendering a time region, resolve item-related wildcards based on the only item that exactly matches the time range, or the best-matching selected item that falls entirely within the range
+  + Sample edits: add preference to highlight sample edits in arrange view even when zoomed out, disabled by default [t=311823]
+  + Slip editing: fix incorrect sample rounding on initial move
+  + Source properties: if multiple media items selected, support viewing properties for only the clicked item, or multiple items sequentially
+  + VST3: fix changing bus size for some plug-ins [t=304108]
+  + Windows dark mode: add themable color for checkbox focus indicator
+  + Windows dark mode: fix issue with listbox selection color on some systems
+  + Windows dark mode: reduce light flashes when opening some windows and system animations are disabled [t=311821]
+
+v7.82 - October 4 2026
+  + Fades: display move-crossfade cursor in all situations where edit will move crossfade [t=311703]
+  + Linux: fix various odd issues on some systems (initialize GTK+ after GDK)
+  + Linux: do not load GTK+ by default, only load if IME is enabled or if an extension requests it via SWELL_ExtendedAPI LOAD_GTK
+  + Pan: mark pan law hybrid taper setting as default
+  + ReaScript: add EnumThemeColors
+  + ReaScript: GetThemeColor/SetThemeColor support blend modes/boolean values [t=311690]
+  + ReaScript: SetThemeColor returns -1 for error per documentation [t=289452]
+  + ReaScript: revert behavior of Get/SetMediaItemInfo(C_FADEINSHAPE/C_FADEOUTSHAPE/D_FADEINDIR/D_FADEOUTDIR) to 7.80 equivalent [p=2966081]
+  + Theme tweaker/theme element finder: improve localization
+  + Windows: fix intermittent incorrect background drawing in dark mode for some windows (e.g. ReaPlugs)
+  + Windows: apply dark mode titlebar to ReaWebAPI windows
+  + Windows: improve topmost pin positioning when DPI awareness is set per FX window [t=279840]
+
+v7.81 - September 28 2026
+  + Big clock: fix garbage text display when displaying visual click image without beat count overlay [r=kFdsKSqTdv]
+  + Color selector: add modeless color picker, with realtime preview, built-in palettes, project palette, user palettes
+  + Crossfade editor: add actions to cycle through fade shapes
+  + Crossfade editor: add actions to increase/decrease fade width
+  + Crossfade editor: add actions to nudge rade-in/fade-out start/end +/- 1/10 ms
+  + Crossfade editor: respect link setting when editing fade curve
+  + Fades: use more descriptive names for fade shapes
+  + Fades: support 2-parameter fades (curvature, S-curve as separate parameters)
+  + Fades: add actions to set fade length or shape to default
+  + Fades: optionally display item fade curve edit handles
+  + Fades: add preferences to hide fade curve handles when fade is too small
+  + Fades: add preference to allow mouse to edit S-curve for all fade shapes
+  + Fades: improve accuracy of media item fade display
+  + Fades: improve cursor feedback when hovering over crossfades
+  + Fades: improve fade curve shapes when curvature is edited
+  + Fades: improve mouse hit testing
+  + Fades: make fade curve editing mouse responsiveness similar between arrange view and crossfade editor
+  + Fades: support customizing default fade shapes
+  + Fades: support inverted S-curve shapes
+  + Fades: when mouse editing S shaped curve, target top half to change curvature, target bottom half to change S parameter
+  + Fades: use fade curve color to draw fade/crossfade handles
+  + FX browser: improve window open speed when 'auto-clear search field on close' enabled [t=311136]
+  + FX browser: exclude .txt files that lack a desc: line from JSFX list
+  + FX browser: exclude files of various extensions from JSFX list
+  + Insert FX: set new tracks to 'All MIDI inputs' when building multichannel routing with MIDI input mapping
+  + JSFX: extend get_host_placement to support returning track name [t=310709]
+  + Linux: add option in Preferences > General > Advanced (button) to enable IME support (thanks wastee) [p=2880745]
+  + Linux: auto-detect if libSwell.colortheme is dark, and enable overrides like on macOS/Windows
+  + Linux: default to loading a full GTK+, to improve compatibility with third-party GTK+ plug-ins (can be disabled by using --no-gtk command line parameter)
+  + Linux: fix incorrect drawing of selection in comboboxes that contain UTF-8 text
+  + Linux: fix keyboard focus after clicking away from some plug-ins
+  + Linux: improve menu focus behavior relating to plug-ins
+  + Linux: make focus/selection behavior of edit fields and editable combo boxes more closely match other OSes
+  + macOS: fix various resize issues on newer macOS versions
+  + macOS: improve support for F17-F20 keys (breaks existing assignments for these keys) [t=311127]
+  + Media explorer: improve appearance in dark mode, support dark mode images for gen_up/refresh/back/forward/etc
+  + MIDI: increase maximum length of MIDI program names and text events displayed in arrange view [p=2954782]
+  + MIDI: reduce memory use by storing per-note notation data only when needed
+  + MIDI: remove maximum length limit for per-note notation text [t=310345]
+  + MIDI input devices: allow forcing a MIDI input device to a particular channel when sending to the 'All MIDI Inputs' destination
+  + Playback: respect Preferences > Audio > Playback > 'Stop/repeat playback at end of project' if the project length is greater than one audio buffer block [t=310817]
+  + ReaScript: add IsDarkMode()
+  + ReaScript: add [Track/Take]FX_[Get/Set]NamedConfigParm want_all_kb
+  + ReaScript: add I_MIXFLAG for GetSetMediaItemInfo
+  + ReaScript: support GetSetMediaItemInfo(C_FADEINSHAPE, C_FADEOUTSHAPE, D_FADEINDIR, D_FADEOUTDIR, D_FADEINDIR2, D_FADEOUTDIR2) [p=2939238]
+  + ReaScript: support GetSetProjectInfo(PLAYBACK_STOP), to set an exact playback stop time
+  + Render: fix embedding regions when region start/end is a fractional sample outside the rendered area [t=311379]
+  + Render: fix initial peaks display for very long renders
+  + Sample edits: fix menu item to delete existing sample edit
+  + Spectrogram: add option to overlap peaks and spectrogram when in peaks+spectrogram mode
+  + Track panels: obey theme 3D shadow color for line above help text [p=2959640]
+  + Themes: default to ignoring misc window theming on dark mode (can be overridden by a theme if desired)
+  + Themes: add darkmode scalar for WALTER
+  + Track templates: allow up to 1300 track templates to be listed in menus, up from 999 in 7.80, down from approx 2000 in 7.79 [t=311194]
+  + Video processors: allow resizing knob bank
+  + VST3: append architecture info to bridged plug-ins when scanning
+  + VST3: improve handling of bridged vs native plug-ins where the plug-ins have different filenames, prioritize native over bridged [t=310483]
+  + Wave decoding: fix incorrect length reported for some ADPCM files
+  + Windows: add experimental dark mode support in Preferences > General > Advanced (thanks Rob Kor)
+
+v7.80 - September 13 2026
+  + Actions: reset JSFX loudness meters on monitoring FX when resetting all track meters
+  + API: fix PlayTime toolbar addition when toolbar is not already customized
+  + Automation: provide menu/action state feedback for actions like 'Global automation override: All automation in touch mode'
+  + CLAP: fix I/O possibly being set up incorrectly with some plugins
+  + CLAP: hide non-automatable parameters from various REAPER automation interfaces [t=310835]
+  + CLAP: support CLAP_EVENT_IS_LIVE
+  + CLAP: support hovered-parameter draft spec via FX_GetNamedConfigParm(param_hovered)
+  + CLAP: support linking MIDI program change to factory preset [t=280401]
+  + CLAP: support requesting plug-in bus size [t=310316]
+  + Colors: add actions to set track or item/take color based on focus
+  + Docks: rearrangement preview indicators use new theme color
+  + Docks: fix macOS flicker when dragging tab and mousing over indicator
+  + Docks: improve drag/drop preview consistency, fix many corner cases with reorganizing docks/tabs/etc
+  + Envelope manager: fix behavior when canceling MIDI learn for FX on multiple tracks simultaneously
+  + Envelope manager: fix undo points when modifying MIDI learn for FX on multiple tracks simultaneously
+  + Envelopes: enable 'Preferences > Envelope Display/Editing > Prevent mouse edits of single envelope points from moving past other envelope points' by default for new users
+  + Fades: add actions to enable/disable/toggle default fade-in/fade-out when recording or importing media items
+  + FX: avoid incorrectly linking parameters of multiple FX if routing is set up like multi-mono/multi-stereo but the user has not explicitly set up parameter linking [t=310790]
+  + FX: when creating multi-mono/multi-stereo FX, automatically map all parameters of the primary instance to the container
+  + FX: in generic UI, display default position of parameters on faders, reset to default on double-click
+  + Import: fix importing non-REX files with embedded beat slice information when project tempo is lower than source tempo [p=2962418]
+  + LV2: fix UTF-8 display of preset box on Windows [t=310801]
+  + Marquee zoom: fix behavior when zooming to a track below an expanded fixed lane track [t=289645]
+  + Media items: improve behavior when moving item contents, snap to grid enabled, and source media length is much smaller than snap size [t=310743]
+  + Media items: fix zombie stretch markers left behind when changing media item timebase from auto-stretch to time using the Media Item Properties dialog [t=310749]
+  + MIDI: do not snap MIDI media items to PPQ when pasting [t=310704]
+  + MIDI: fix behavior when applying track volume as MIDI velocity and volume is set to -inf
+  + MIDI: ignore media item take phase setting for MIDI items [t=175996]
+  + MIDI: avoid changing editor active MIDI channel in response to adding undo points or saving state chunk [t=310838]
+  + MusicXML: fix incorrect tempo map when importing files with certain time signatures
+  + MusicXML: reduce memory usage on import, fix potential memory leak when importing multi-track .mxl files
+  + Pop/click: add 'Edit > Repair Pops/Clicks' dialog, to interactively find pops/clicks and apply sample-edit spectral repair
+  + Pop/click: add actions to go to next/previous detected audio pop/click
+  + Razor edits: support pasting automation envelope razor edit areas to the master track [t=310565]
+  + ReaScript: add MIDIEditor_GetSetting() support for timebase_unit, pixels_per_timebase_unit
+  + ReaScript: allow querying default value for FX parameters using FX_GetNamedConfigParm(param.X.default_value)
+  + ReaScript: fixing writing empty strings via set_config_var_string()
+  + ReaScript: fix ResolveWildcard() issues with background projects
+  + ReaScript: get_config_var_string()/set_config_var_string() support generic .ini file keys [t=310642]
+  + ReaScript: update TCP button display after changing track MIDI hardware output [t=310794]
+  + ReaSurround/ReaSurroundPan: improve button images when in dark mode on macOS/linux
+  + ReaSurroundPan: draw selected speaker in a slightly different color (customizable as 'selspkcol')
+  + ReaSurroundPan: support custom speaker presets, to save/load speaker setups without affecting other plug-in settings [t=309068]
+  + Regions/markers: draw locked regions/markers slightly grayed out [t=311004]
+  + Regions/markers: fix behavior when moving regions/markers containing other locked regions/markers [p=2961629]
+  + Render: handle unknown render formats more gracefully (for example, when moving projects between computers that support different video render formats)
+  + RS5k: when playing notes via combobox change, improve handling if 'obey notes off' is enabled
+  + Ruler: fix ruler lanes potentially remaining hidden for users with stale configuration settings [p=2958301]
+  + Sample edits: combine sample edit repair and scale dialogs
+  + Sample edits: fix behavior when mono source is panned right [t=310413]
+  + Tempo: fix behavior of timebase 'beats (auto-stretch at tempo changes)' when project contains a gradual tempo change following an incomplete measure
+  + Toolbars: fix toolbar button feedback for "Set project timebase to beats (position, length, rate)" when in auto-stretch mode
+  + Toolbars: relabel menu item 'In Toolbar Docker' to 'In Docker' for clarity [t=293430]
+  + Track routing window: do not set window focus on undo/redo [t=310916]
+  + Transients: set default double-click value of tab-to-transient threshold slider to the same value as the factory default threshold setting
+  + Video: add FFmpeg 9.x support
+  + Video: detect mov/mp4 XML metadata timecode as source media preferred position
+  + Video: fix detecting rotation attribute for mp4 files that are greater than 4GB
+  + VST3: workaround for plugins that attempt to open at a very tiny size [p=2958360]
+
+v7.79 - August 17 2026
+  + Actions: rename actions to reset meter peak indicators, for consistency
+  + Actions: check that media is online when running render item actions
+  + Actions window: improve behavior when running actions in the MIDI editor section, with multiple editors open
+  + ARA: fix fades potentially being applied incorrectly when FX output is shifted early
+  + ARA: fix potential crash when switching takes, changing fixed lane playback, or deleting media items (7.78 regression) [t=310408]
+  + Arrange view: avoid accidental item moves across tracks/lanes when resizing track panels on click [t=310234]
+  + Crossfade editor: allow selected items to be affected by both fade-in and fade-out edits [t=310033]
+  + Crossfades: respect auto-crossfade setting when using mouse modifier 'move item contents and right edge' [t=310181]
+  + Extensions: add Preferences/Plug-ins/Extensions page, support viewing/enabling/disabling installed plug-in extensions
+  + FX browser: fix incorrect targeting of folders when dragging to an overlapping window [t=310339]
+  + FX browser: improve selection behavior when renaming FX chains
+  + Import: add informational text to tempo-match prompt when importing from Media Explorer with tempo-match enabled, but Preferences/Media/Import 'prompt to adjust media to project tempo' is disabled
+  + Import: deprecate preference to prompt to adjust project tempo to imported media when media tempo is estimated
+  + Import: prevent crash when importing file with more than 128 channels [t=310479]
+  + Import: prompt to stretch media when importing from Media Explorer, when tempo-match preview settings do not match global import preferences
+  + Import: regardless of preferences, automatically stretch media when importing from media explorer with tempo match enabled, and file contains tempo information
+  + Import: when prompting to adjust empty project tempo to media, also prompt to stretch media to project tempo, regardless of other preferences
+  + Item drawing: fix glitches when using faster-item rendering at non-100% scaling
+  + JSFX/ReaScript/Video IDEs: support high unicode code points
+  + JSFX: Reset JSFX Loudness Meter when running actions to clear peak indicators or reset track meters
+  + JSFX: support disabling tooltip for MCP-embedded FX via gfx_ext_flags & 0x400 [t=310544]
+  + License import: improve behavior of import button in About window, show more helpful error messages when license import fails
+  + Linux: remove various special handling for ctrl+W which was meant to be a macOS-only combination
+  + Localization: correct configuration setting when installing language packs via shell integration
+  + macOS: add option to disable retina drawing for arrange view (Preferences > Appearance > Media items)
+  + Marquee zoom: improve handling of pinned tracks, spacers [t=307244]
+  + Media explorer: allow renaming files with only upper/lower case changes [t=309673]
+  + Media explorer: do not allow creating/renaming files/folders with an initial dot (which would effectively hide them)
+  + Media explorer: fix potential UI issue at end of playback with some files/resampling combinations [t=309772]
+  + Media explorer: improve selection handling when renaming items
+  + Media explorer: notify of errors when renaming items fails
+  + Media explorer: preserve unwritten metadata when renaming files or folders [t=309674]
+  + Media explorer: when editing metadata, left/right arrows navigate text rather than navigating columns
+  + Media item properties: improve handling of case-change renames on macOS/Linux
+  + Meters: add action to reset meters for selected tracks
+  + MIDI editor: copy more editor settings over to new instances when gluing, duplicating, etc [t=310120]
+  + MIDI editor: display tempo correctly when beat basis is not equal to time signature denominator [t=310378]
+  + MIDI editor: fix time selection when using alt+right-drag default mapping (7.77 regression) [t=310177]
+  + MIDI editor: option 'Drawing or selecting a note sets the new note length' also affects inline editor [t=310212]
+  + MIDI editor: if a floating MIDI toolbar is enabled and inline editor recently focused, target inline MIDI editor
+  + Mixer/track panels: modifiers to toggle FX bypass/send mute for all/selected slots do not affect master track unless context is master track
+  + Mixer: improve behavior of escape key when closing undocked mixer
+  + Project load: when explicitly loading in recovery mode, ignore project setting to bring FX online after load [t=309394]
+  + ReaScript: add GetSetTempoTimeSigMarkerBasis, to get/set the tempo beat basis
+  + ReaScript: GetSetProjectInfo supports VKB_NOTECENTER/VKB_LASTVEL/VKB_CHANNEL
+  + ReaScript: support high unicode codepoints in gfx windows via IME on Windows
+  + ReaScript: add Undo_GetNumEntries, Undo_GetCurEntry, Undo_GetEntryDesc, Undo_GetEntryTime, Undo_IsEntryAltTree, Undo_SetCurPos
+  + Render: add actions to calculate stereo loudness of selected tracks via dry run render, regardless of number of track channels [t=310446]
+  + Render: fix embedding project regions/markers when applying start pad in render postprocessing settings [t=310590]
+  + Render: fix render statistics error when rendering multiple files at once to lossy format and normalizing as if all files play together [t=310240]
+  + Ruler lanes: update ruler lane manager checkboxes when settings are changed via action [p=2953221]
+  + Theme tweaker: use synonyms in search field [t=310210]
+  + Timecode: reword 'BWF start offset' as 'BWF timecode start offset' in various places
+  + Timecode: reword 'LTC' as 'LTC (linear timecode generator)' in various places
+  + Toolbars: fix closing toolbars via ESC key on macOS/Linux
+  + Toolbars: fix initial focus of 'open toolbar at mouse cursor' actions
+  + Unicode: fix display of high unicode codepoints in various contexts (legacy text rendering enabled, video, etc)
+  + Video: fix display of high unicode codepoints
+  + VST3: fix restoring window size for Melodyne and other plugins that implement Presonus::IPlugInViewScaling [t=286423]
+  + VST3: set kSmpteValid for VST3 process contexts
+  + Windows: fix unicode character input in various combo boxes/media explorer
+  + Windows: improve support for IME with various unicode characters
+  + Windows: support high unicode codepoint input via IME on JSFX/ReaScript IDEs
+
 v7.78 - July 18 2026
   + API: ignore midi_reinit() (and related others) when incorrectly called by certain extensions in other threads
   + API: improve performance of PlayTrackPreview/StopTrackPreview, defer global lock/routing reanalysis if called multiple times within a short window

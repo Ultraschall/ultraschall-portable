@@ -20,6 +20,7 @@ options:no_meter
 
 @init
 gfx_ext_retina == 0 ? gfx_ext_retina = 1;
+gfx_ext_flags |= 0x100 | 0x200;
 ext_nodenorm=1;
 recpos=0;
 max_fft_size=32768;
@@ -47,7 +48,7 @@ abs(recpos[]=spl0+spl1) > minvol ? update=1;
 recpos = ((recpos+1) >= histsize ? 0 : (recpos+1));
 
 @gfx 640 400
-small_mode = gfx_w<200 || gfx_h < 50;
+small_mode = gfx_w<200*gfx_ext_retina || gfx_h < 50*gfx_ext_retina;
 gfx_ext_retina>1 ? gfx_setfont(1,"Arial",16*gfx_ext_retina,'b') : gfx_setfont(0);
 
 function draw_button(xp, yp, str) 
@@ -268,7 +269,7 @@ small_mode ? (
   gfx_set(1,1,1,0.25);
   gfx_x=0;
   gfx_y=2;
-  gfx_printf("FFT %d\n%ddB f",16<<slider1,slider2);
+  !(gfx_ext_flags&1) ? gfx_printf("FFT %d\n%ddB f",16<<slider1,slider2);
 ) : (
 fft_button.draw_button(gfx_w, 0, sprintf(#,"%s%d",gfx_w<400?"":"FFT: ",16<<slider1));
 
@@ -357,6 +358,7 @@ update ? (
   fft_real(fftworkspace,fftsize);
   fft_permute(fftworkspace,fftsize/2);
   fftworkspace[1]=0;
+  fftworkspace[0] *= 0.5;
 
   ascale=gfx_h/$pi*0.25;
   xscale=800/(fftsize-4);

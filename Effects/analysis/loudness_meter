@@ -21,6 +21,7 @@ slider12:cfg_mono=0<0,1,1{off,on}>-Force mono analysis
 slider13:cfg_textsize=0<-2,8,1>-Text size
 slider14:cfg_yscale=1.8<0.5,4,0.1>-Y axis scaling
 slider15:cfg_out_auto=0<0,16,1{off,all,all (inverted),Peak,Peak (inverted),RMS-M,RMS-M (inverted),RMS-I,RMS-I (inverted),LUFS-M,LUFS-M (inverted),LUFS-S,LUFS-S (inverted),LUFS-I,LUFS-I (inverted),LRA,LRA (inverted)}>-Output loudness values as automation
+slider16:cfg_reset=0<0,1,1{-,reset now}>-Reset
 
 slider30:outparm_peak=-150<-150,20,1>-Peak/True peak dB (output)
 slider31:outparm_rms_m=-100<-100,0,1>-RMS-M (output)
@@ -37,7 +38,7 @@ options:no_meter
 
 <?
   nch = max(max_nch,64); // maximum channel count
-  sinc_sz = 16; // true peak interpolation size
+  sinc_sz = 32; // true peak interpolation size
   use_mem_sinc = sinc_sz>32;
 
   printf("sinc_sz = %d;\n",sinc_sz);
@@ -77,11 +78,11 @@ PEAK_METER_DECAY=0.150;
 LOUD_METER_UPDATE=0.100; // default 100ms, must be divisible into both 0.4 and 3.0
 LOUD_METER_SPEED=0.075;
 
-UI_SLIDER_MASK=(1<<15)-1;
+UI_SLIDER_MASK=(1<<16)-1;
 
 ext_noinit=1;
 ext_nodenorm=1;
-gfx_ext_retina=max(gfx_ext_retina,1);
+gfx_ext_retina=1;
 
 sliders_showing=0;
 
@@ -251,6 +252,12 @@ function init_lufs_filters()
 
 function Reset()
 (
+  cfg_reset ?
+  (
+    cfg_reset=0;
+    sliderchange(cfg_reset);
+  );
+
   init_lufs_filters();
 
   alloc.top=0;
@@ -312,6 +319,7 @@ Reset();
 @block
 
 want_reset =
+  cfg_reset ||
   (num_ch > 0 && num_ch != last_nch) ||
   srate != last_sr;
 last_nch=num_ch;
@@ -469,7 +477,7 @@ rval=lval=0;
 );
 
 
-@gfx 300 400
+@gfx 300 424
 
 <? do_all_channels("ch%d.copypks(); ");?>;
 
@@ -491,6 +499,7 @@ yu=gfx_texth*7/8;
 want_vu = gfx_h > yu*7;
 want_axis = gfx_h > yu*10 && gfx_w > xu*14;
 want_capt = gfx_h > yu*4;
+want_max = gfx_h > yu*3;
 
 nch = cfg_mono ? 1 : max(num_ch,2);
 
@@ -681,8 +690,10 @@ want_lufs_s ? (
       set_alert_color(db,LUFS_COLOR);
       gfx_rect(x-colw/4,y0-scale_db1(db)*vh,colw/2,rsz);
     );
-    set_text_alert_color(db);
-    draw_str(format_dbv(db),x,yhi,5);
+    want_max ? (
+      set_text_alert_color(db);
+      draw_str(format_dbv(db),x,yhi,5);
+    );
   );
   x -= colw;
 );
@@ -710,8 +721,10 @@ want_lufs_m ? (
       set_alert_color(db,LUFS_COLOR);
       gfx_rect(x-colw/4,y0-scale_db1(db)*vh,colw/2,rsz);
     );
-    set_text_alert_color(db);
-    draw_str(format_dbv(db),x,yhi,5);
+    want_max ? (
+      set_text_alert_color(db);
+      draw_str(format_dbv(db),x,yhi,5);
+    );
   );
   cfg_lufs_m == 2 && want_vu && db_hist_max > 0 ? (
     set_color(LUFS_HIST_COLOR);
@@ -780,8 +793,10 @@ want_rms_m ? (
       set_color(RMS_COLOR);
       gfx_rect(x-colw/4,y0-scale_db1(db)*vh,colw/2,rsz);
     );
-    set_color(TEXT_COLOR);
-    draw_str(format_dbv(db),x,yhi,5);
+    want_max ? (
+      set_color(TEXT_COLOR);
+      draw_str(format_dbv(db),x,yhi,5);
+    );
   );
   x -= colw;
 );
@@ -819,8 +834,10 @@ want_peak ? (
         set_color(hv > 1 ? PEAK_CLIP_COLOR : PEAK_COLOR);
         gfx_rect(x-colw/4,y0-vh*scale_v(hv),colw/2,rsz);
       );
-      set_color(!want_vu && hv > 1 ? PEAK_CLIP_COLOR : TEXT_COLOR);
-      draw_str(format_db(hv),x,yhi,5)
+      want_max ? (
+        set_color(!want_vu && hv > 1 ? PEAK_CLIP_COLOR : TEXT_COLOR);
+        draw_str(format_db(hv),x,yhi,5)
+      );
     );
     x -= colw;
     ch -= 1;
