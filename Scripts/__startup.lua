@@ -34,6 +34,11 @@ dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 cmd=reaper.NamedCommandLookup("_Ultraschall_Messaging")
 reaper.Main_OnCommand(cmd,0)
 
+if reaper.GetOS()=="Other" then
+  -- color-fix for linux
+  reaper.SetThemeColor("col_main_text", 15790320, 0)
+  reaper.UpdateArrange()
+end
 
 
 theme_version_now = 20180114 -- version of this theme
@@ -84,9 +89,11 @@ elseif first_start == "true" or startscreen == "1" or startscreen == "-1" then
   reaper.Main_OnCommand(start_id,0)   --Show Startscreen
 end
 
+
+
 if reaper.GetExtState("ultraschall_version", "version_check")~="5.2" then
-  if reaper.GetAppVersion():match("7%.78")==nil then
-    reaper.MB("This version of Ultraschall requires Reaper 7.78 to work.\n\nAny other version might lead to Ultraschall being not fully functional or not functional at all.\n\nPlease head over to: http://reaper.fm/download-old.php?ver=7x to download Reaper 7.78", "Wrong Reaper version!", 0)
+  if reaper.GetAppVersion():match("7%.86")==nil then
+    reaper.MB("This version of Ultraschall requires Reaper 7.86 to work.\n\nAny other version might lead to Ultraschall being not fully functional or not functional at all.\n\nPlease head over to: http://reaper.fm/download-old.php?ver=7x to download Reaper 7.86", "Wrong Reaper version!", 0)
   end
 end
 reaper.SetExtState("ultraschall_version", "version_check", "5.2", true)

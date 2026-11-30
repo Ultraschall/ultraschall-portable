@@ -961,6 +961,13 @@ def RPR_EnumRegionRenderMatrix(p0,p1,p2):
   r=f(t[0],t[1],t[2])
   return rpr_unpackp('MediaTrack*',r)
 
+def RPR_EnumThemeColors(p0,p1,p2):
+  a=_ft['EnumThemeColors']
+  f=CFUNCTYPE(c_char_p,c_int,c_void_p,c_uint64)(a)
+  t=(c_int(p0),c_int(p1),rpr_packp('char**',p2))
+  r=f(t[0],byref(t[1]),t[2])
+  return (str(r.decode()),p0,int(t[1].value),p2)
+
 def RPR_EnumTrackMIDIProgramNames(p0,p1,p2,p3):
   a=_ft['EnumTrackMIDIProgramNames']
   f=CFUNCTYPE(c_byte,c_int,c_int,c_char_p,c_int)(a)
@@ -2004,6 +2011,13 @@ def RPR_GetSetRepeatEx(p0,p1):
   r=f(t[0],t[1])
   return r
 
+def RPR_GetSetTempoTimeSigMarkerBasis(p0,p1,p2,p3):
+  a=_ft['GetSetTempoTimeSigMarkerBasis']
+  f=CFUNCTYPE(c_double,c_uint64,c_int,c_double,c_byte)(a)
+  t=(rpr_packp('ReaProject*',p0),c_int(p1),c_double(p2),c_byte(p3))
+  r=f(t[0],t[1],t[2],t[3])
+  return r
+
 def RPR_GetSetTempoTimeSigMarkerFlag(p0,p1,p2,p3):
   a=_ft['GetSetTempoTimeSigMarkerFlag']
   f=CFUNCTYPE(c_int,c_uint64,c_int,c_int,c_byte)(a)
@@ -2087,6 +2101,13 @@ def RPR_GetTakeMarker(p0,p1,p2,p3,p4):
   t=(rpr_packp('MediaItem_Take*',p0),c_int(p1),rpr_packs(p2),c_int(p3),c_int(p4))
   r=f(t[0],t[1],t[2],t[3],byref(t[4]))
   return (r,p0,p1,rpr_unpacks(t[2]),p3,int(t[4].value))
+
+def RPR_GetTakeMarkerInfo(p0,p1,p2):
+  a=_ft['GetTakeMarkerInfo']
+  f=CFUNCTYPE(c_double,c_uint64,c_int,c_char_p)(a)
+  t=(rpr_packp('MediaItem_Take*',p0),c_int(p1),rpr_packsc(p2))
+  r=f(t[0],t[1],t[2])
+  return r
 
 def RPR_GetTakeName(p0):
   a=_ft['GetTakeName']
@@ -2522,6 +2543,12 @@ def RPR_InsertTrackInProject(p0,p1,p2):
   f=CFUNCTYPE(None,c_uint64,c_int,c_int)(a)
   t=(rpr_packp('ReaProject*',p0),c_int(p1),c_int(p2))
   f(t[0],t[1],t[2])
+
+def RPR_IsDarkMode():
+  a=_ft['IsDarkMode']
+  f=CFUNCTYPE(c_byte)(a)
+  r=f()
+  return r
 
 def RPR_IsMediaExtension(p0,p1):
   a=_ft['IsMediaExtension']
@@ -3716,6 +3743,13 @@ def RPR_SetTakeMarker(p0,p1,p2,p3,p4):
   r=f(t[0],t[1],t[2],byref(t[3]),byref(t[4]))
   return (r,p0,p1,p2,float(t[3].value),int(t[4].value))
 
+def RPR_SetTakeMarkerInfo(p0,p1,p2,p3):
+  a=_ft['SetTakeMarkerInfo']
+  f=CFUNCTYPE(c_byte,c_uint64,c_int,c_char_p,c_double)(a)
+  t=(rpr_packp('MediaItem_Take*',p0),c_int(p1),rpr_packsc(p2),c_double(p3))
+  r=f(t[0],t[1],t[2],t[3])
+  return r
+
 def RPR_SetTakeStretchMarker(p0,p1,p2,p3):
   a=_ft['SetTakeStretchMarker']
   f=CFUNCTYPE(c_int,c_uint64,c_int,c_double,c_void_p)(a)
@@ -4837,6 +4871,41 @@ def RPR_Undo_EndBlock2(p0,p1,p2):
   t=(rpr_packp('ReaProject*',p0),rpr_packsc(p1),c_int(p2))
   f(t[0],t[1],t[2])
 
+def RPR_Undo_GetCurEntry(p0):
+  a=_ft['Undo_GetCurEntry']
+  f=CFUNCTYPE(c_int,c_uint64)(a)
+  t=(rpr_packp('ReaProject*',p0),)
+  r=f(t[0])
+  return r
+
+def RPR_Undo_GetEntryDesc(p0,p1):
+  a=_ft['Undo_GetEntryDesc']
+  f=CFUNCTYPE(c_char_p,c_uint64,c_int)(a)
+  t=(rpr_packp('ReaProject*',p0),c_int(p1))
+  r=f(t[0],t[1])
+  return str(r.decode())
+
+def RPR_Undo_GetEntryTime(p0,p1):
+  a=_ft['Undo_GetEntryTime']
+  f=CFUNCTYPE(c_double,c_uint64,c_int)(a)
+  t=(rpr_packp('ReaProject*',p0),c_int(p1))
+  r=f(t[0],t[1])
+  return r
+
+def RPR_Undo_GetNumEntries(p0):
+  a=_ft['Undo_GetNumEntries']
+  f=CFUNCTYPE(c_int,c_uint64)(a)
+  t=(rpr_packp('ReaProject*',p0),)
+  r=f(t[0])
+  return r
+
+def RPR_Undo_IsEntryAltTree(p0,p1):
+  a=_ft['Undo_IsEntryAltTree']
+  f=CFUNCTYPE(c_int,c_uint64,c_int)(a)
+  t=(rpr_packp('ReaProject*',p0),c_int(p1))
+  r=f(t[0],t[1])
+  return r
+
 def RPR_Undo_OnStateChange(p0):
   a=_ft['Undo_OnStateChange']
   f=CFUNCTYPE(None,c_char_p)(a)
@@ -4866,6 +4935,12 @@ def RPR_Undo_OnStateChangeEx2(p0,p1,p2,p3):
   f=CFUNCTYPE(None,c_uint64,c_char_p,c_int,c_int)(a)
   t=(rpr_packp('ReaProject*',p0),rpr_packsc(p1),c_int(p2),c_int(p3))
   f(t[0],t[1],t[2],t[3])
+
+def RPR_Undo_SetCurPos(p0,p1,p2):
+  a=_ft['Undo_SetCurPos']
+  f=CFUNCTYPE(None,c_uint64,c_int,c_int)(a)
+  t=(rpr_packp('ReaProject*',p0),c_int(p1),c_int(p2))
+  f(t[0],t[1],t[2])
 
 def RPR_UpdateArrange():
   a=_ft['UpdateArrange']
