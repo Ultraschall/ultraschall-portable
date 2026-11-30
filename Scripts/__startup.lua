@@ -34,11 +34,6 @@ dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 cmd=reaper.NamedCommandLookup("_Ultraschall_Messaging")
 reaper.Main_OnCommand(cmd,0)
 
-if reaper.GetOS()=="Other" then
-  -- color-fix for linux
-  reaper.SetThemeColor("col_main_text", 15790320, 0)
-  reaper.UpdateArrange()
-end
 
 
 theme_version_now = 20180114 -- version of this theme
@@ -233,6 +228,12 @@ end
 
 themeadress = reaper.GetResourcePath() .. "/ColorThemes/Ultraschall_5.ReaperTheme"
 reaper.OpenColorThemeFile(themeadress)
+
+-- color-fix for linux
+if reaper.GetOS()=="Other" then
+  reaper.SetThemeColor("col_main_text", 15790320, 0)
+  reaper.UpdateArrange()
+end
 -- end
 
 
@@ -303,19 +304,21 @@ if ultraschall.GetUSExternalState("ultraschall_settings_tims_chapter_ping", "Val
   reaper.Main_OnCommand(cmd,0)
 end
 
---------------------------
+-----------------------------
 -- Start Render Rooster Sound
---------------------------
+-----------------------------
   cmd=reaper.NamedCommandLookup("_Ultraschall_Play_Sound_When_Render_Is_Finished")
   reaper.Main_OnCommand(cmd,0)
 
---------------------------
+------------------------------------------
 -- Start Followmode-reset-backgroundscript
---------------------------
+------------------------------------------
 
 --cmd=reaper.NamedCommandLookup("_Ultraschall_Toggle_Reset")
-cmd=reaper.NamedCommandLookup("_Ultraschall_Follow_Auto_Off")
-reaper.Main_OnCommand(cmd,0)
+if ultraschall.GetUSExternalState("ultraschall_settings_followmode_auto", "Value" ,"ultraschall-settings.ini") == "1" then
+  cmd=reaper.NamedCommandLookup("_Ultraschall_Follow_Auto_Off")
+  reaper.Main_OnCommand(cmd,0)
+end
 
 
 --------------------------------
