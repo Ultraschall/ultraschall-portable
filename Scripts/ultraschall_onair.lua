@@ -96,8 +96,8 @@ else
 
   elseif string.match(os, "Win") then -- Windows
 
-    onair_name = "StudioLinkOnAir (IT-Service Sebastian Reimers)"
-    onair_name_remove = "StudioLinkOnAir (IT-Service Sebastian Reimers)"
+    onair_name = "Studio Link OnAir (ITSR)"
+    onair_name_remove = "Studio Link OnAir (ITSR)"
 
     -- fx_slot = reaper.TrackFX_GetByName(m, "StudioLinkOnAir (IT-Service Sebastian Reimers)", 1)      --get the slot of the StudioLink effect. If there is none: initiate one.
   elseif string.match(os, "Other") then -- Linux
