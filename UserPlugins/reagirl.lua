@@ -7389,6 +7389,7 @@ function reagirl.Gui_Manage(keep_running)
   reagirl.Window_Actual_W=w
   reagirl.Window_Actual_H=h
   reagirl.Window_Actual_Dock=dock
+  
  --[[
  -- slowdowns in these lines of code...improve this...
   if reaper.GetExtState("Reagirl_Window_"..reagirl.Window_name, "stored")~="true" then
@@ -7410,6 +7411,8 @@ function reagirl.Gui_Manage(keep_running)
     reaper.SetExtState("Reagirl_Window_"..reagirl.Window_name, "dock", dock, true)
   end
   --]]
+  
+  
   if reaper.GetExtState("Reagirl_Window_"..reagirl.Window_name.."-"..reagirl.Gui_ScriptInstance, "stored")~="true" then
     reaper.SetExtState("Reagirl_Window_"..reagirl.Window_name.."-"..reagirl.Gui_ScriptInstance, "stored", "true", false)
   end
@@ -7744,7 +7747,7 @@ function reagirl.Gui_Manage(keep_running)
     skip_hover_acc_message=true
   end
   if reagirl.Elements["FocusedElement"]>#reagirl.Elements then reagirl.Elements["FocusedElement"]=1 end
-  
+--Mespotine  
   -- Shift+Tab-key - previous ui-element
   if gfx.mouse_cap==8 and Key==9 then 
     local old_selection=reagirl.Elements.FocusedElement
@@ -7798,7 +7801,7 @@ function reagirl.Gui_Manage(keep_running)
     
   local found_element, old_selection 
   local restore=false
-  
+  --Mespotine
   for i=1, #reagirl.Elements do
     if #reagirl.Elements==0 then break end
     if reagirl.Elements[i]["hidden"]~=true then
@@ -7918,7 +7921,7 @@ function reagirl.Gui_Manage(keep_running)
       end
     end
   end
-  
+  --MEspotine
   --[[
   for i=#reagirl.Elements-Scroll_Override_ScrollButtons, #reagirl.Elements do
     if i==0 then break end
@@ -8176,7 +8179,7 @@ function reagirl.Gui_Manage(keep_running)
     end
     reagirl.Debug_ShowInConsoleUI_Element=reagirl.Elements.FocusedElement
   end
-  
+  --Mespotine
   --[[
   if reagirl.SetPosition_MousePositionY~=gfx.mouse_y or reagirl.SetPosition_MousePositionX~=gfx.mouse_x then
     if reagirl.UI_Elements_HoveredElement~=-1 and reagirl.UI_Elements_HoveredElement~=reagirl.UI_Elements_HoveredElement_Old then
@@ -8303,7 +8306,7 @@ function reagirl.Gui_Manage(keep_running)
   
   -- run all gui-element-management functions once. They shall decide, if a refresh is needed, provide the osara-screen reader-message and everything
   -- this is also the code, where a clickstate of a selected ui-element is interpreted
-  
+  --Mespotine
   for i=#reagirl.Elements, 1, -1 do
     if reagirl.Elements[i]["hidden"]~=true then
       local x2, y2, w2, h2
@@ -8407,7 +8410,7 @@ function reagirl.Gui_Manage(keep_running)
   if restore==true then
     reagirl.Elements.FocusedElement=old_selection
   end
-  
+  --Mespotine
   if specific_clickstate=="FirstCLK" then
     reagirl.EditMode_FocusedElement=reagirl.Elements.FocusedElement
     reagirl.EditMode_OldMouseX=gfx.mouse_x
@@ -8491,7 +8494,7 @@ function reagirl.Gui_Manage(keep_running)
     reagirl.Window_SetFocus()
     reagirl.Window_SetFocus_Trigger=nil
   end
-
+--Mespotine
   if reagirl.UI_Elements_HoveredElement==-1 and gfx.mouse_cap==0 then
     gfx.setcursor(0x7f00)
   end
@@ -8528,7 +8531,7 @@ function reagirl.Gui_Manage(keep_running)
       --]]
     end
   end
-  
+  --Mespotine
   -- contextmenu for docking or closing the window
   if specific_clickstate=="FirstCLK" and reagirl.UI_Elements_HoveredElement==-1 and gfx.mouse_cap&2==2 then
     gfx.x=gfx.mouse_x
@@ -8564,7 +8567,6 @@ function reagirl.Gui_Manage(keep_running)
   else
     reagirl.Gui_Manage_keep_running=nil
   end
-  
   -- manage Reaper-shortcuts
   reagirl.Shortcut_Manage(Key, Key_utf, math.floor(gfx.mouse_cap))
   
@@ -8999,16 +9001,16 @@ function reagirl.UI_Element_Find_By_Pattern(search_pattern, escape_magic_charact
     if is_case_sensitive==false then Text=Text:lower() end
     
     if Name:match(search_pattern)~=nil then 
-      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..1
+      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
       found=true
     elseif Description:match(search_pattern)~=nil then 
-      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..2
+      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
       found=true
     elseif exclude_accessibility_hints~=false and AccHint:match(search_pattern)~=nil then 
-      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..3
+      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
       found=true
     elseif exclude_inputbox_texts~=false and Text~=nil and reagirl.Elements[i].Text:match(search_pattern)~=nil then 
-      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..4
+      found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
       found=true     
     end
     if found~=true then
@@ -9018,7 +9020,7 @@ function reagirl.UI_Element_Find_By_Pattern(search_pattern, escape_magic_charact
             local MenuEntries=reagirl.Elements[i].MenuEntries[a]
             if is_case_sensitive==false then MenuEntries=MenuEntries:lower() end
             if MenuEntries:match(search_pattern) then
-              found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..5
+              found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
               break
             end
           end
@@ -9033,7 +9035,7 @@ function reagirl.UI_Element_Find_By_Pattern(search_pattern, escape_magic_charact
             if is_case_sensitive==false then v=v:lower() end
           --print2(k, v)
             if v:match(search_pattern)~=nil then
-              found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]..reagirl.Elements[i]["Name"]..5
+              found_elements[#found_elements+1]=reagirl.Elements[i]["Guid"]
               break
             end
           end
@@ -10512,14 +10514,18 @@ function reagirl.Checkbox_Manage(element_id, selected, hovered, clicked, mouse_c
       and gfx.mouse_y>=y 
       and gfx.mouse_y<=y+h) 
       or Key==32 then
-      if reagirl.Elements[element_id]["checked"]==true then 
-        reagirl.Elements[element_id]["checked"]=false 
-        if element_storage["run_function"]~=nil then element_storage["run_function"](element_storage["Guid"], reagirl.Elements[element_id]["checked"]) end
-        refresh=true
-      else 
-        reagirl.Elements[element_id]["checked"]=true 
-        if element_storage["run_function"]~=nil then element_storage["run_function"](element_storage["Guid"], reagirl.Elements[element_id]["checked"]) end
-        refresh=true
+      if element_storage["PartiallyChecked"]==true then 
+        element_storage["PartiallyChecked"]=false
+      else
+        if reagirl.Elements[element_id]["checked"]==true then 
+          reagirl.Elements[element_id]["checked"]=false 
+          if element_storage["run_function"]~=nil then element_storage["run_function"](element_storage["Guid"], reagirl.Elements[element_id]["checked"]) end
+          refresh=true
+        else 
+          reagirl.Elements[element_id]["checked"]=true 
+          if element_storage["run_function"]~=nil then element_storage["run_function"](element_storage["Guid"], reagirl.Elements[element_id]["checked"]) end
+          refresh=true
+        end
       end
     end
   end
@@ -10662,8 +10668,12 @@ function reagirl.Checkbox_Draw(element_id, selected, hovered, clicked, mouse_cap
     else
       gfx.set(reagirl.Colors.Checkbox_CheckArea_disabled_r, reagirl.Colors.Checkbox_CheckArea_disabled_g, reagirl.Colors.Checkbox_CheckArea_disabled_b)
     end
-    reagirl.RoundRect(x+(scale)*3, y+scale+scale, h-scale*6, h-scale*6, 3*scale, 1, 1, top, bottom, true, true)
     
+    if element_storage["PartiallyChecked"]~=true then
+      reagirl.RoundRect(x+(scale)*3, y+scale+scale, h-scale*6, h-scale*6, 3*scale, 1, 1, top, bottom, true, true)    
+    else
+      reagirl.RoundRect(x+(scale)*7, y+scale*2, h-scale*10, h-scale*6, 0, 1, 1, top, bottom, true, true)    
+    end
   end
   
   local offset
@@ -10735,6 +10745,52 @@ function reagirl.Checkbox_SetWidth(element_id, width)
   else
     if reagirl.Elements[element_id]["w"]>width then error("Checkbox_SetWidth: param #2 - too short, would truncate caption. Must be at least "..reagirl.Elements[element_id]["w"], 2) end
     reagirl.Elements[element_id]["w"]=width
+    reagirl.Gui_ForceRefresh(16)
+  end
+end
+
+function reagirl.Checkbox_SetPartially(element_id, partially)
+--[[
+<US_DocBloc version="1.0" spok_lang="en" prog_lang="*">
+   <slug>Checkbox_SetPartially</slug>
+  <requires>
+    ReaGirl=1.4
+    Reaper=7.03
+    Lua=5.4
+  </requires>
+  <functioncall>reagirl.Checkbox_SetPartially(string element_id, boolean partially)</functioncall>
+  <description>
+    Sets a checkbox to a partially selected state.
+    
+    This could be used, for a list of options underneath the checkbox. If only some of the options are seleted, you can set the checkbox above to partially selected and if all are selected, you set it to NOT partially selected.
+    For instance: you have a folder as a checkbox and the files of the folder underneath. If the user selects only some of the files, you set the checkbox for the folder to partially and if the user selected all files, you set the checkbox of the folder to NOT partially selected.
+    
+    Note: partially selected will be internally handled as checkbox-state=true. So you can not(!) save the partially selected state using linked states automatically!
+    For this you need to store it differently.
+  </description>
+  <parameters>
+    string element_id - the guid of the checkbox, that you want to link to an extstate
+    boolean partially - true, show the checkbox as partially selected; false, show the checkbox as completely selected/unselected
+  </parameters>
+  <chapter_context>
+    Checkbox
+  </chapter_context>
+  <tags>checkbox, set, partially selected</tags>
+  <changelog>
+    ReaGirl 1.4 - added to ReaGirl
+  </changelog>
+</US_DocBloc>
+--]]
+  if type(element_id)~="string" then error("Checkbox_SetWidth: param #1 - must be a string", 2) end
+  if reagirl.IsValidGuid(element_id, true)==nil then error("Checkbox_SetWidth: param #1 - must be a valid guid", 2) end
+  if type(partially)~="boolean" then error("Checkbox_SetWidth: param #2 - must be a boolean", 2) end
+
+  element_id = reagirl.UI_Element_GetIDFromGuid(element_id)
+  if element_id==-1 then error("Checkbox_SetWidth: param #1 - no such ui-element", 2) end
+  if reagirl.Elements[element_id]["GUI_Element_Type"]~="Checkbox" then
+    error("Checkbox_SetWidth: param #1 - ui-element is not a checkbox", 2)
+  else
+    reagirl.Elements[element_id]["PartiallyChecked"]=partially
     reagirl.Gui_ForceRefresh(16)
   end
 end
@@ -23129,6 +23185,37 @@ function reagirl.UI_Element_GetNextFreeSlot()
 end
 
 function reagirl.UI_Element_ScrollToUIElement(element_id, x_offset, y_offset, top_x, top_y)
+--[[
+<US_DocBloc version="1.0" spok_lang="en" prog_lang="*">
+   <slug>UI_Element_ScrollToUIElement</slug>
+  <requires>
+    ReaGirl=1.4
+    Reaper=7.03
+    Lua=5.4
+  </requires>
+  <functioncall>reagirl.UI_Element_ScrollToUIElement(string element_id, optional integer x_offset, optional integer y_offset)</functioncall>
+  <description>
+    Scrolls to ui-element.
+  </description>
+  <parameters>
+    string element_id - the element-id to scroll to
+    optional integer x_offset - add x-pixels to the x position of the scrollposition; 0, no offset
+    optional integer y_offset - add y-pixels to the y-position of the scrollposition; 0, no offset
+  </parameters>
+  <chapter_context>
+    UI Elements
+  </chapter_context>
+  <target_document>ReaGirl_Functions</target_document>
+  <source_document>reagirl.lua</source_document>
+  <tags>functions, get, hovered, hover, gui</tags>
+  <changelog>
+    ReaGirl 1.4 - added to ReaGirl
+  </changelog>
+</US_DocBloc>
+]]
+  if type(element_id)~="string" then error("UI_Element_ScrollToUIElement: param #1 - must be a string", 2) end
+  if x_offset~=nil and math.type(x_offset)~="integer" then error("UI_Element_ScrollToUIElement: param #2 - must be an integer", 2) end
+  if y_offset~=nil and math.type(y_offset)~="integer" then error("UI_Element_ScrollToUIElement: param #3 - must be an integer", 2) end
   if x_offset==nil then x_offset=10 end
   if y_offset==nil then y_offset=10 end
   local i=reagirl.UI_Element_GetIDFromGuid(element_id)
@@ -23285,7 +23372,7 @@ function reagirl.UI_Element_SetFocused(element_id)
   if id==-1 then error("UI_Element_SetFocused: param #1 - no such ui-element", 2) end
 
   reagirl.ui_element_selected=nil
-  
+  reagirl.FocusRectangle_On=true
   reagirl.Elements.FocusedElement=id
   reagirl.Gui_ForceRefresh(52)
 end
