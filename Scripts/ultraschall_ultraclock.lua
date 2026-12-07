@@ -356,8 +356,8 @@ function showmenu(trigger)
         uc_menu[i].checked=false
       end
       uc_menu[ret+1].checked=true
-      ultraschall.SetUSExternalState("ultraschall_clock", "remaining_blink", ret-8)  --save state docked
-      RemainingBlink=300*(ret-8)
+      ultraschall.SetUSExternalState("ultraschall_clock", "remaining_blink", ret-9)  --save state docked
+      RemainingBlink=300*(ret-9)
     elseif uc_menu[ret2].checked~=nil then
       uc_menu[ret2].checked=not uc_menu[ret2].checked
       preset=0
