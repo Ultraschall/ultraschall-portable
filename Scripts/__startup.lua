@@ -209,12 +209,12 @@ m = reaper.GetMasterTrack(0)                                                  --
 
 --get the slot of the StudioLink effect.
 operationSystem = reaper.GetOS()
-if string.match(operationSystem, "OS") then
+if string.match(operationSystem, "OS") then -- macos
   fx_slot = reaper.TrackFX_AddByName(m, "StudioLinkOnAir (ITSR)", false, 0)
 elseif string.match(operationSystem, "Win") then
-  fx_slot = reaper.TrackFX_GetByName(m, "StudioLinkOnAir (IT-Service Sebastian Reimers)", 0)
+  fx_slot = reaper.TrackFX_GetByName(m, "Studio Link OnAir (ITSR)", 0)
 elseif string.match(operationSystem, "Other") then
-  fx_slot = reaper.TrackFX_AddByName(m, "StudioLinkOnAir", false, 0)
+  fx_slot = reaper.TrackFX_AddByName(m, "Studio Link OnAir (ITSR)", false, 0)
 end
 
 if fx_slot ~= -1 then

@@ -100,12 +100,12 @@ sec=tonumber(sec)
 
 ::tryagain::
 
-if string.match(os, "OS") then
+if string.match(os, "OS") then -- macos
   fx_slot = reaper.TrackFX_AddByName(m, "StudioLinkOnAir (ITSR)", false, 0)
 elseif string.match(os, "Win") then -- Windows
-  fx_slot = reaper.TrackFX_GetByName(m, "StudioLinkOnAir (IT-Service Sebastian Reimers)", 0)
+  fx_slot = reaper.TrackFX_GetByName(m, "Studio Link OnAir (ITSR)", 0)
 elseif string.match(os, "Other") then -- Linux
-  fx_slot = reaper.TrackFX_GetByName(m, "Studio Link onAir", 0)
+  fx_slot = reaper.TrackFX_GetByName(m, "Studio Link OnAir (ITSR)", 0)
 end
 
 if fx_slot ~= -1 then
