@@ -26,7 +26,7 @@
 
 dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 
-function ultraschall.Metadata_ExtractCover(media_filename, target_filename)
+function ultraschall.lMetadata_ExtractCover(media_filename, target_filename)
 --[[
 <US_DocBloc version="1.0" spok_lang="en" prog_lang="*">
   <slug>Metadata_ExtractCover</slug>
