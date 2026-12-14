@@ -319,6 +319,13 @@ function checkbox_run_function(element_id, checked)
       reaper.BR_Win32_WritePrivateProfileString("ultraschall_settings_Ultraschall_GUI_largemarkermanager", "Value", "0", ini_file)
     end
     ultraschall.RunCommand("_Ultraschall_Set_View_Record")
+  elseif element_id==tabs1.auto_follow_off then
+    local cmd=reaper.NamedCommandLookup("_Ultraschall_Follow_Auto_Off")
+    local state=reaper.GetToggleCommandState(cmd)
+    if state==1 then state=true else state=false end
+    if state~=checked then
+      ultraschall.RunCommand("_Ultraschall_Follow_Auto_Off")
+    end
     
   -- Checkboxes in the Soundcheck Tab
   elseif element_id==tabs2.soundcheck_saveproject then
@@ -491,11 +498,11 @@ function Build_Settings_Editing(x, y, width)
   reagirl.Checkbox_LinkToIniValue(tabs1.ripple_cut_ignores_locked_tracks, ini_file, "ultraschall_settings_ripplecut_obey_locked", "Value", "0", "1", "1", true)
   reagirl.Label_AutoBackdrop(tabs1.ripple_cut, tabs1.ripple_cut_ignores_locked_tracks, width)
   
-  reagirl.NextLine()
+  reagirl.NextLine(5)
   tabs1.zoom = reagirl.Label_Add(nil, nil, "Zoom", "Settings for zoom.", false, label_run_function, "label_editing", nil)
   reagirl.NextLine()
   local retval, zoomkey=reaper.GetActionShortcutDesc(0, reaper.NamedCommandLookup("_Ultraschall_Toggle_Arrange_Zoom"), 0)
-  reagirl.NextLine()
+  --reagirl.NextLine()
   tabs1.quickzoom = reagirl.Slider_Add(nil, nil, 500, "Quick Zoom Factor:", 140, "Set the zoom-factor when hitting the \""..zoomkey.."\"-key.\n\nSmaller values=zoom out; higher values=zoom in.", "", 1, 10000, 1, 4, 4, slider_run_func, "slider_quick_zoom")
   reagirl.Slider_LinkToIniValue(tabs1.quickzoom, ini_file, "ultraschall_settings_QuickZoomFactor", "Value", 400, true, 100)
   reagirl.Label_AutoBackdrop(tabs1.zoom, tabs1.quickzoom, width)

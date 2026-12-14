@@ -66,7 +66,10 @@ function ultraschall.GetItemPosition(MediaItem, statechunk)
   if MediaItem~=nil then
     if reaper.ValidatePtr2(0, MediaItem, "MediaItem*")==true then retval, statechunk=reaper.GetItemStateChunk(MediaItem,"",false) 
     else ultraschall.AddErrorMessage("GetItemPosition","MediaItem", "must be a MediaItem.", -2) return end
-  elseif MediaItem==nil and ultraschall.IsValidItemStateChunk(statechunk)==false then ultraschall.AddErrorMessage("GetItemPosition","MediaItemStateChunk", "must be a valid MediaItemStateChunk.", -1) return
+  elseif MediaItem==nil and ultraschall.IsValidMediaItemStateChunk(statechunk)==false then 
+    --print2(ultraschall.IsValidItemStateChunk(statechunk), statechunk) 
+    ultraschall.AddErrorMessage("GetItemPosition","MediaItemStateChunk", "must be a valid MediaItemStateChunk.", -1) 
+    return
   end
   -- get value and return it
   statechunk=statechunk:match("POSITION( .-)%c")

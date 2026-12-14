@@ -509,6 +509,7 @@ function ultraschall.IsValidItemStateChunk(itemstatechunk)
   if type(itemstatechunk)~="string" then ultraschall.AddErrorMessage("IsValidItemStateChunk", "itemstatechunk", "Must be a string.", -1) return false end  
   itemstatechunk=itemstatechunk:match("<ITEM.*%c>\n")
   if itemstatechunk==nil then return false end
+  itemstatechunk=string.gsub(itemstatechunk, "|.-\n", "")
   local count1=ultraschall.CountCharacterInString(itemstatechunk, "<")
   local count2=ultraschall.CountCharacterInString(itemstatechunk, ">")
   if count1~=count2 then return false end
