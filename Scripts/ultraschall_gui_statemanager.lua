@@ -446,7 +446,7 @@ function checkGuiStates()
  -- Defer-Schleife
  -------------------------------------------------
 
-  ultraschall.Defer(checkGuiStates, "Check GUI Defer", 1, 50) -- alle 0.2 Sekunden
+  ultraschall.Defer(checkGuiStates, "Check GUI Defer", 1, 1) -- alle 0.2 Sekunden
   return "Check GUI Defer"
 
 end
