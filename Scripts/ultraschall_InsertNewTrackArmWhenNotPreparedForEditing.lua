@@ -25,7 +25,28 @@
 ]]
 
 reaper.Undo_BeginBlock()
-reaper.InsertTrackAtIndex(1, true)
+dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
+
+hwin={}
+for i=0, reaper.CountTracks(0)-1 do
+  hwin[reaper.GetMediaTrackInfo_Value(reaper.GetTrack(0, i), "I_RECINPUT")]=true
+end
+for i=0, #hwin+1 do
+  if hwin[i]==nil then
+    reaper.Main_OnCommand(40702, 0)
+    reaper.SetMediaTrackInfo_Value(reaper.GetTrack(0, reaper.CountTracks(0)-1), "I_RECINPUT", i)
+    reaper.GetSetMediaTrackInfo_String(reaper.GetTrack(0, reaper.CountTracks(0)-1), "P_NAME", "Device Input #"..(i+1), true)
+    break
+  end
+  if reaper.GetNumAudioInputs()<=i+1 then
+    retval = reaper.MB("No Hardware Inputs available for a new track.\n\nDo you want to create a new track anyways?", "No additional hardware input-channel available.", 4)
+    if retval==6 then 
+      reaper.Main_OnCommand(40702, 0) 
+      reaper.GetSetMediaTrackInfo_String(reaper.GetTrack(0, reaper.CountTracks(0)-1), "P_NAME", "Device Input #"..math.floor(reaper.GetMediaTrackInfo_Value(reaper.GetTrack(0, reaper.CountTracks(0)-1), "I_RECINPUT"))+1, true)
+    end
+    break
+  end
+end
 
 retval, val = reaper.GetProjExtState(0, "Ultraschall", "PrepareAllTracksForEditingPerformed")
 
