@@ -34,6 +34,7 @@ dofile(reaper.GetResourcePath().."/UserPlugins/reagirl.lua")
 if reagirl.GetVersion()<1.32 then reaper.MB("Needs ReaGirl v"..(1.32).." to run", "Too old version", 2) return false end
 
 NewInsertItemAction=[[
+if reaper.file_exists(filename)==false then reaper.MB("Sorry, soundfile\n\n"..filename.."\n\ndoes not exist!", "File not found", 0) return end
 -- enable Ultraschall-API for the script
 dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 A,B,C,cmd=reaper.get_action_context()
@@ -60,6 +61,7 @@ volume=reaper.SetMediaItemInfo_Value(item, "D_VOL",  ultraschall.DB2MKVOL(volume
 ]]
 
 NewSoundboardAction=[[
+if reaper.file_exists(filename)==false then reaper.MB("Sorry, soundfile\n\n"..filename.."\n\ndoes not exist!", "File not found", 0) return end
 -- enable Ultraschall-API for the script
 dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 reaper.set_action_options(1)
