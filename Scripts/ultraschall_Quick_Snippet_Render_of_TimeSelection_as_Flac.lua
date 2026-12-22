@@ -93,8 +93,8 @@ ultraschall.SetRender_SaveRenderStats(oldstate_render_stats)
 
 -- ask to show the file in explorer/finder
 
-if filename[1]~=nil then 
-  retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"], "Render Successful", 4)
+if filename~=nil then 
+  retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"].."\n\nShall I show the file in explorer/finder?", "Render Successful", 4)
 
 --filename=RenderTable["RenderFile"].."/"..RenderTable["RenderPattern"]..".flac","\\", "/"
 --filename=string.gsub(filename, "\\", ultraschall.Separator)
