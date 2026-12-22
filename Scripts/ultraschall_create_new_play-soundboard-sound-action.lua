@@ -63,6 +63,8 @@ NewSoundboardAction=[[
 -- enable Ultraschall-API for the script
 dofile(reaper.GetResourcePath().."/UserPlugins/ultraschall_api.lua")
 reaper.set_action_options(1)
+_, _, secID, cmID = reaper.get_action_context()
+reaper.SetToggleCommandState(secID, cmID, 1)
 
 for i=0, reaper.CountTracks(0) do
   if ultraschall.IsTrackSoundboard(i)==true then soundboard_track=i-1 break end
@@ -86,6 +88,7 @@ reaper.CF_Preview_Play(CF_Preview)
 
 
 function atexit()
+  reaper.SetToggleCommandState(secID, cmID, 0)
   reaper.CF_Preview_Stop(CF_Preview) 
   reaper.PCM_Source_Destroy(PCM_source)
 end
