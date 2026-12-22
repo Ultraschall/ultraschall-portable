@@ -83,21 +83,27 @@ RenderTable["RenderFile"]=project_path_name.."RenderedSnippets"
 
 oldstate_render_stats=ultraschall.GetRender_SaveRenderStats()
 ultraschall.SetRender_SaveRenderStats(false)
-ultraschall.RenderProject_RenderTable(nil, RenderTable, false, true, false, 1)
+retval, missa, filename=ultraschall.RenderProject_RenderTable(nil, RenderTable, false, true, false, nil)
+
 
 ultraschall.SetRender_SaveRenderStats(oldstate_render_stats)
 
-retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"], "Render Successful", 0)
+--retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"], "Render Successful", 0)
 
---[[
+
 -- ask to show the file in explorer/finder
 
-retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"], "Render Successful", 4)
+if filename[1]~=nil then 
+  retval=reaper.MB("Rendered to file:\n\t"..RenderTable["RenderPattern"].."\nin folder:\n\t"..RenderTable["RenderFile"], "Render Successful", 4)
 
-filename=RenderTable["RenderFile"].."/"..RenderTable["RenderPattern"]..".flac","\\", "/"
-filename=string.gsub(filename, "\\", ultraschall.Separator)
-filename=string.gsub(filename, "/", ultraschall.Separator)
-if retval==6 then reaper.CF_LocateInExplorer(filename) end
+--filename=RenderTable["RenderFile"].."/"..RenderTable["RenderPattern"]..".flac","\\", "/"
+--filename=string.gsub(filename, "\\", ultraschall.Separator)
+--filename=string.gsub(filename, "/", ultraschall.Separator)
+--retval, valuestrNeedBig = reaper.GetSetProjectInfo_String(0, "RENDER_TARGETS", "", false)
+--print2(filename[1])
+
+  if retval==6 then reaper.CF_LocateInExplorer(filename[1]) end
+end
 --]]
 
 reaper.defer()
