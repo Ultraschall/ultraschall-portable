@@ -175,16 +175,16 @@ checkers = GUI.Checklist:new(20, 665, 240, 30,"","Show this Screen on Start", 4,
 id = GUI.Btn:new(487, 663, 175, 40, "QUICK TUTORIAL >", startTutorial, "1")
   table.insert(GUI.elms, id)
 
-link_url = GUI.Pic:new(350, 265, 300, 60, 1, blankimg, ultraschall.OpenURL, "http://url.ultraschall-podcast.de/us51releasenotes")
+link_url = GUI.Pic:new(350, 265, 300, 60, 1, blankimg, ultraschall.OpenURL, "https://github.com/Ultraschall/ultraschall-portable/wiki/Ultraschall-5.1---Release-Notes")
   table.insert(GUI.elms, link_url) 
-link_url = GUI.Pic:new(133, 593, 86, 28, 1, blankimg, ultraschall.OpenURL, "http://url.ultraschall-podcast.de/us-mastodon")
+link_url = GUI.Pic:new(133, 593, 86, 28, 1, blankimg, ultraschall.OpenURL, "https://chaos.social/@ultraschall/")
   table.insert(GUI.elms, link_url)
-link_url = GUI.Pic:new(223, 593, 88, 28, 1, blankimg, ultraschall.OpenURL, "http://url.ultraschall-podcast.de/us-forum")
+link_url = GUI.Pic:new(223, 593, 88, 28, 1, blankimg, ultraschall.OpenURL, "https://sendegate.de/c/ultraschall/5")
   table.insert(GUI.elms, link_url)
-link_url = GUI.Pic:new(30, 593, 100, 28, 1, blankimg, ultraschall.OpenURL, "http://url.ultraschall-podcast.de/us-tutorials")
+link_url = GUI.Pic:new(30, 593, 100, 28, 1, blankimg, ultraschall.OpenURL, "https://www.youtube.com/@ultraschall_podcasting")
   table.insert(GUI.elms, link_url)
 
-link_url = GUI.Pic:new(435, 305, 84, 30, 1, blankimg, ultraschall.OpenURL, "http://url.ultraschall-podcast.de/us51releasenotes")
+link_url = GUI.Pic:new(435, 305, 84, 30, 1, blankimg, ultraschall.OpenURL, "https://github.com/Ultraschall/ultraschall-portable/wiki/Ultraschall-5.1---Release-Notes")
   table.insert(GUI.elms, link_url)
 
 -- Links zu Tutorial-Seiten
